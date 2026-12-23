@@ -84,3 +84,29 @@ jobs:
           gh release upload "$GITHUB_REF_NAME" dist/*.apk --clobber
         env:
           GH_TOKEN: ${{ github.token }}
+
+  # Keeps the latest tested APKs on the "apk" branch, which always holds a single commit.
+  latest:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test, apk]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - uses: actions/download-artifact@v4
+        with:
+          name: ClipCrate
+          path: dist
+      - name: Update the apk branch
+        working-directory: repo
+        run: |
+          git switch --orphan apk
+          cp ../dist/*.apk .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- *.apk
+          git commit -m "APKs built from $GITHUB_SHA"
+          git push --force origin apk

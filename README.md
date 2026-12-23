@@ -28,7 +28,7 @@ Most streaming sites, YouTube included, only serve lossy audio. Converting that 
 
 Requires Android 10 or later.
 
-1. Download an APK from the [Releases](../../releases) page. Almost every phone needs `ClipCrate-arm64-v8a.apk`; use `armeabi-v7a` for old 32-bit phones.
+1. Download [ClipCrate-arm64-v8a.apk](https://github.com/sshcsbb/get_things/raw/apk/ClipCrate-arm64-v8a.apk). Old 32-bit phones need [ClipCrate-armeabi-v7a.apk](https://github.com/sshcsbb/get_things/raw/apk/ClipCrate-armeabi-v7a.apk) instead.
 2. Open it and allow installation from this source.
 
 Files are saved to `Music/ClipCrate` and `Movies/ClipCrate`.
