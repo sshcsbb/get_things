@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ClipCrate</string>
+    <string name="link_hint">Paste a video link</string>
+    <string name="paste">Paste</string>
+    <string name="audio">Audio</string>
+    <string name="video">Video</string>
+    <string name="download">Download</string>
+    <string name="downloads">Downloads</string>
+    <string name="clear">Clear finished</string>
+    <string name="cancel">Cancel</string>
+    <string name="open">Open</string>
+    <string name="share">Share</string>
+    <string name="retry">Retry</string>
+
+    <string name="note_opus">Usually the best quality for its size. Most sites already stream Opus, so it is saved without conversion.</string>
+    <string name="note_m4a">Good quality that plays almost everywhere, including iPhones and most cars. Usually saved without conversion.</string>
+    <string name="note_mp3">Plays on everything. Converted at 320 kbps, so files are larger but not better than Opus or M4A.</string>
+    <string name="note_flac">Only useful when the site offers lossless audio. Otherwise it makes a much larger file with no extra quality.</string>
+    <string name="note_video">MP4 with sound. If this size is not available, the closest one is used.</string>
+
+    <string name="status_queued">Waiting</string>
+    <string name="status_preparing">Preparing…</string>
+    <string name="status_updating">Updating yt-dlp…</string>
+    <string name="status_connecting">Reading the link…</string>
+    <string name="status_downloading">Downloading %1$d%%</string>
+    <string name="status_converting">Converting…</string>
+    <string name="status_saving">Saving…</string>
+    <string name="status_done">Saved to %1$s</string>
+    <string name="status_cancelled">Cancelled</string>
+
+    <string name="error_no_link">No link found</string>
+    <string name="error_no_player">No app can open this file</string>
+    <string name="engine_starting">Starting yt-dlp…</string>
+    <string name="engine_version">yt-dlp %1$s · Tap to update</string>
+    <string name="engine_failed">yt-dlp problem: %1$s</string>
+    <string name="engine_busy">Wait for the downloads to finish</string>
+    <string name="channel_name">Downloads</string>
+</resources>
