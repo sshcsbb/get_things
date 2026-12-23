@@ -106,15 +106,24 @@ class DownloadService : Service() {
 
     private fun fetch(job: Job, dir: File): File {
         val output = { percent: Float, line: String -> onOutput(job, percent, line) }
-        return try {
-            Engine.download(this, job.url, job.choice, dir, job.id, onOutput = output)
-        } catch (e: Exception) {
-            // Some covers cannot be embedded; the music matters more than its picture.
-            val artworkFailed = Regex("thumbnail|mutagen|AtomicParsley", RegexOption.IGNORE_CASE)
-                .containsMatchIn(Engine.readableError(e))
-            if (!artworkFailed || job.state == State.CANCELLED) throw e
-            dir.deleteRecursively()
-            Engine.download(this, job.url, job.choice, dir, job.id, artwork = false, onOutput = output)
+        var artwork = true
+        var fastClient = Engine.hasFastClient(job.url)
+        while (true) {
+            try {
+                return Engine.download(this, job.url, job.choice, dir, job.id, artwork, fastClient, onOutput = output)
+            } catch (e: Exception) {
+                if (job.state == State.CANCELLED) throw e
+                val artworkFailed = Regex("thumbnail|mutagen|AtomicParsley", RegexOption.IGNORE_CASE)
+                    .containsMatchIn(Engine.readableError(e))
+                when {
+                    // Some covers cannot be embedded; the music matters more than its picture.
+                    artwork && artworkFailed -> artwork = false
+                    fastClient -> fastClient = false
+                    else -> throw e
+                }
+                dir.deleteRecursively()
+                show(job, getString(R.string.status_connecting), -1)
+            }
         }
     }
 

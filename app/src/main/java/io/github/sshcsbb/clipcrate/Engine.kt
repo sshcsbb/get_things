@@ -12,6 +12,11 @@ object Engine {
     private const val LAST_UPDATE = "last_update"
     private const val UPDATE_INTERVAL_MS = 24 * 60 * 60 * 1000L
 
+    private val YOUTUBE = Regex("^https?://([\\w-]+\\.)*(youtube\\.com|youtube-nocookie\\.com|youtu\\.be)/", RegexOption.IGNORE_CASE)
+
+    /** The one yt-dlp client that needs neither a JavaScript challenge nor a token. */
+    private const val FAST_CLIENT = "youtube:player_client=visionos"
+
     private var ready = false
 
     /** Keeps yt-dlp from being replaced while it is running. */
@@ -55,6 +60,12 @@ object Engine {
             .putLong(LAST_UPDATE, System.currentTimeMillis()).apply()
     }
 
+    /**
+     * YouTube's default clients make the slow bundled QuickJS solve a challenge for every link.
+     * The fast client skips that, but may not work for every video, so callers need a fallback.
+     */
+    fun hasFastClient(url: String) = YOUTUBE.containsMatchIn(url)
+
     /** Downloads [url] into [dir] and returns the finished file. */
     fun download(
         context: Context,
@@ -63,6 +74,7 @@ object Engine {
         dir: File,
         processId: String,
         artwork: Boolean = true,
+        fastClient: Boolean = false,
         extraOptions: List<String> = emptyList(),
         onOutput: (Float, String) -> Unit
     ): File {
@@ -70,6 +82,7 @@ object Engine {
         dir.mkdirs()
         val request = YoutubeDLRequest(url)
         choice.apply(request, artwork)
+        if (fastClient) request.addOption("--extractor-args", FAST_CLIENT)
         request.addOption("--no-playlist")
         request.addOption("--playlist-items", "1")
         request.addOption("--embed-metadata")
