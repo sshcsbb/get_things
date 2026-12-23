@@ -94,7 +94,8 @@ class DownloadService : Service() {
         } catch (e: Exception) {
             if (job.state != State.CANCELLED) {
                 job.state = State.FAILED
-                show(job, Engine.readableError(e), -1)
+                val error = Engine.readableError(e)
+                show(job, if (error.contains("not a bot")) getString(R.string.error_bot_check) else error, -1)
             }
         } finally {
             dir.deleteRecursively()

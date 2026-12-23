@@ -36,7 +36,9 @@ object Engine {
         if (source.exists() && libDir.isDirectory && !target.exists()) source.copyTo(target)
     }
 
-    fun version(context: Context): String? = YoutubeDL.getInstance().versionName(context)
+    /** Null until the first update, because the bundled copy does not report its version. */
+    fun version(context: Context): String? =
+        YoutubeDL.getInstance().versionName(context)?.removePrefix("yt-dlp")?.trim()
 
     fun updateIsDue(context: Context): Boolean {
         val last = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(LAST_UPDATE, 0)

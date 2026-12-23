@@ -143,6 +143,8 @@ class MainActivity : Activity() {
 
     private fun renderJobs() {
         val jobs = Downloads.jobs
+        // A download may have updated yt-dlp on its way.
+        if (!updating && Engine.version(this) != null) engine.text = engineText()
         findViewById<View>(R.id.jobs_header).visibility = if (jobs.isEmpty()) View.GONE else View.VISIBLE
         findViewById<View>(R.id.clear).visibility = if (jobs.any { !it.isActive }) View.VISIBLE else View.GONE
         while (jobList.childCount > jobs.size) jobList.removeViewAt(jobList.childCount - 1)
@@ -238,7 +240,10 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun engineText() = getString(R.string.engine_version, Engine.version(this) ?: "?")
+    private fun engineText(): String {
+        val version = Engine.version(this)
+        return if (version == null) getString(R.string.engine_bundled) else getString(R.string.engine_version, version)
+    }
 
     private fun inBackground(work: () -> String) {
         Thread {

@@ -31,6 +31,8 @@
 
     <string name="error_no_link">No link found</string>
     <string name="error_no_player">No app can open this file</string>
+    <string name="error_bot_check">The site asked for proof that you are not a bot. Turn off any VPN, switch between Wi-Fi and mobile data, or try again later.</string>
+    <string name="engine_bundled">yt-dlp · Tap to update</string>
     <string name="engine_starting">Starting yt-dlp…</string>
     <string name="engine_version">yt-dlp %1$s · Tap to update</string>
     <string name="engine_failed">yt-dlp problem: %1$s</string>
